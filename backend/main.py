@@ -1,15 +1,13 @@
-from fastapi import FastAPI
-
+from fastapi import FastAPI, HTTPException
 #model przesylania danych
 from pydantic import BaseModel
 
+#polaczenie do bazy
+from database import polaczenie
+
+import psycopg
+
 app = FastAPI()
-
-
-#model danych uzytkownika
-class Uzytkownik(BaseModel):
-    nazwa: str
-    wiek: int
 
 
 #home
@@ -23,16 +21,21 @@ def index():
 def status():
     return {"status": "online"}
 
-#powitanie uzytkownika
-@app.get("/api/hello")
-def hello(nazwa: str):
-    return {"message": "Witaj " + nazwa}
+#sprawdzenie polaczenia z db
 
+@app.get("/api/db")
+def sprawdz_baze():
+    try:
+        with polaczenie() as conn:
+            with conn.cursor() as cur:
+                cur.execute("SELECT current_database()")
+                wynik = cur.fetchone()
 
-#odebranie danych uzytkownika
-@app.post("/api/test")
-def test(uzytkownik: Uzytkownik):
-    return {
-        "nazwa": uzytkownik.nazwa,
-        "wiek": uzytkownik.wiek
-    }
+        return {"baza": wynik[0]}
+
+    except psycopg.OperationalError:
+        raise HTTPException(
+            status_code=503,
+            detail="Baza danych niedostepna"
+        )
+
