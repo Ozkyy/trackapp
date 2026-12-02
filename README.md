@@ -11,7 +11,8 @@ Aplikacja do analizy ruchu sieciowego.
 - Docker Compose
 - FastAPI 0.165.0
 - Uvicorn 0.55.0
-- PostgreSQL 18
+- PostgreSQL 18.7
+- Psycopg 3.3.9
 
 ## Dokumentacja
 - https://docs.docker.com/compose/
@@ -24,3 +25,5 @@ Aplikacja do analizy ruchu sieciowego.
 
 - https://hub.docker.com/_/postgres
 - https://www.postgresql.org/docs/18/
+
+- https://www.psycopg.org/psycopg3/docs/
