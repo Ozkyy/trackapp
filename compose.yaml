@@ -9,3 +9,18 @@ services:
     #mapowanie portow
     ports:
       - "127.0.0.1:8000:8000"
+
+  db:
+    image: postgres:18-alpine
+
+    environment:
+      POSTGRES_USER: trackapp
+      POSTGRES_DB: trackapp
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+
+    volumes:
+    - postgres_data:/var/lib/postgresql
+    - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+volumes:
+  postgres_data:
