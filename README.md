@@ -5,6 +5,17 @@ Aplikacja do analizy ruchu sieciowego.
 - Docker Desktop
 
 ## Uruchomienie
+Należy utworzyć .env z hasłem do bazy danych.
+
+Uruchomienie kontenerow: docker compose up -d --build
+
+Stan kontenerów: docker compose ps
+
+Zatrzymanie kontenerów: docker compose down
+
+## Dostęp do aplikacji
+- http://localhost:8000
+- http://localhost:8000/docs
 
 ## Wykorzystane technologie
 - Python 3.13
@@ -13,6 +24,15 @@ Aplikacja do analizy ruchu sieciowego.
 - Uvicorn 0.55.0
 - PostgreSQL 18.7
 - Psycopg 3.3.9
+- Pwdlib(argon2) 0.4.2
+- Email-Validator 2.4.0
+- Pydantic 2.14.4
+
+## Endpoint API
+- GET / - home page
+- GET /api/status - stan api
+- GET /api/db - polaczenie z baza
+- POST /api/register - rejestracja uzytkownika
 
 ## Dokumentacja
 - https://docs.docker.com/compose/
@@ -27,3 +47,7 @@ Aplikacja do analizy ruchu sieciowego.
 - https://www.postgresql.org/docs/18/
 
 - https://www.psycopg.org/psycopg3/docs/
+
+- https://frankie567.github.io/pwdlib/
+- https://docs.pydantic.dev/
+- https://www.psycopg.org/psycopg3/docs/basic/params.html
