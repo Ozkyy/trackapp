@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field, EmailStr, Secret 
+from pydantic import BaseModel, Field, EmailStr, SecretStr 
 
 #model rejestr
 class Rejestracja(BaseModel):
