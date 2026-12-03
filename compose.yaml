@@ -17,6 +17,10 @@ services:
       DB_USER: trackapp
       DB_PASSWORD: ${POSTGRES_PASSWORD}
 
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY}
+      JWT_ALGORITHM: HS256
+      JWT_EXPIRATION_MINUTES: 30
+
   db:
     image: postgres:18-alpine
 

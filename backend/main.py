@@ -8,7 +8,7 @@ from database import polaczenie
 import psycopg
 
 from models import Rejestracja, Logowanie
-from security import haszuj_haslo, sprawdz_haslo, dummy_hash
+from security import haszuj_haslo, sprawdz_haslo, dummy_hash, generuj_token
 
 
 
@@ -128,10 +128,15 @@ def logowanie(dane: Logowanie):
             status_code=401,
             detail="Niepoprawny login lub haslo"
         )
+
+    #tworzenie tokenu po log
+    token = generuj_token(wynik[0])
     return {
-        "id": wynik[0],
-        "login": wynik[1],
-        "rola": wynik[3],
-        "message": "Zalogowano pomyslnie!"
+        #"id": wynik[0],
+        #"login": wynik[1],
+        #"rola": wynik[3],
+        #"message": "Zalogowano pomyslnie!"
+        "access_token": token,
+        "token_type": "bearer"
     }
     

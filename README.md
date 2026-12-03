@@ -5,7 +5,11 @@ Aplikacja do analizy ruchu sieciowego.
 - Docker Desktop
 
 ## Uruchomienie
-Należy utworzyć .env z hasłem do bazy danych.
+Należy utworzyć .env i uzupelnic zmienne:
+- POSTGRES_PASSWORD - hasło do bazy danych
+- JWT_SECRET_KEY - klucz do podpisywania tokenów JWT
+
+Generowanie klucza JWT: docker run --rm python:3.13-slim python -c "import secrets; print(secrets.token_hex(32))"
 
 Uruchomienie kontenerow: docker compose up -d --build
 
@@ -27,13 +31,14 @@ Zatrzymanie kontenerów: docker compose down
 - Pwdlib(argon2) 0.4.2
 - Email-Validator 2.4.0
 - Pydantic 2.14.4
+- PyJWT 2.15.1
 
 ## Endpoint API
 - GET / - home page
 - GET /api/status - stan api
 - GET /api/db - polaczenie z baza
 - POST /api/register - rejestracja uzytkownika
-- POST /api/login - logowanie uzytkownika
+- POST /api/login - logowanie uzytkownika i generowanie tokenu JWT
 
 ## Dokumentacja
 - https://docs.docker.com/compose/
@@ -54,3 +59,5 @@ Zatrzymanie kontenerów: docker compose down
 - https://www.psycopg.org/psycopg3/docs/basic/params.html
 
 - https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/
+
+- https://pyjwt.readthedocs.io/en/stable/
