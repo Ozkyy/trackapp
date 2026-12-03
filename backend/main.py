@@ -7,8 +7,8 @@ from database import polaczenie
 
 import psycopg
 
-from models import Rejestracja
-from security import haszuj_haslo
+from models import Rejestracja, Logowanie
+from security import haszuj_haslo, sprawdz_haslo, dummy_hash
 
 
 
@@ -91,3 +91,47 @@ def rejestracja(dane: Rejestracja):
             status_code=503,
             detail="Baza danych niedostepna"
         )
+
+
+#logowanie
+@app.post("/api/login")
+def logowanie(dane: Logowanie):
+    try:
+        with polaczenie() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """
+                    SELECT id, login, haslo_hash, rola
+                    FROM uzytkownicy
+                    WHERE login = %s
+                    """,
+                    (dane.login,)
+                )
+                wynik = cur.fetchone()
+
+    except psycopg.OperationalError:
+        raise HTTPException(
+            status_code=503,
+            detail="Baza danych niedostepnaa"
+        )
+
+    if wynik is None:
+        sprawdz_haslo(dane.haslo.get_secret_value(), dummy_hash)
+
+        raise HTTPException(
+            status_code=401,
+            detail="Niepoprawny login lub haslo"
+        )
+
+    if not sprawdz_haslo(dane.haslo.get_secret_value(), wynik[2]):
+        raise HTTPException(
+            status_code=401,
+            detail="Niepoprawny login lub haslo"
+        )
+    return {
+        "id": wynik[0],
+        "login": wynik[1],
+        "rola": wynik[3],
+        "message": "Zalogowano pomyslnie!"
+    }
+    
