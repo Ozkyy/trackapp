@@ -33,6 +33,7 @@ Zatrzymanie kontenerów: docker compose down
 - GET /api/status - stan api
 - GET /api/db - polaczenie z baza
 - POST /api/register - rejestracja uzytkownika
+- POST /api/login - logowanie uzytkownika
 
 ## Dokumentacja
 - https://docs.docker.com/compose/
@@ -51,3 +52,5 @@ Zatrzymanie kontenerów: docker compose down
 - https://frankie567.github.io/pwdlib/
 - https://docs.pydantic.dev/
 - https://www.psycopg.org/psycopg3/docs/basic/params.html
+
+- https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/
