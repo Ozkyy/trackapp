@@ -1,4 +1,8 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Depends
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+
 #model przesylania danych
 from pydantic import BaseModel
 
@@ -6,17 +10,18 @@ from pydantic import BaseModel
 from database import polaczenie
 
 import psycopg
+import jwt
 
+#modele danych
 from models import Rejestracja, Logowanie
-from security import haszuj_haslo, sprawdz_haslo, dummy_hash, generuj_token
 
-
+#funkcje zabezpieczen
+from security import haszuj_haslo, sprawdz_haslo, dummy_hash, generuj_token, sprawdz_token
 
 app = FastAPI()
 
-#nie odslyanie nieporawnych hasel z api
-from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+#konfiguracja bearer
+bearer = HTTPBearer()
 
 #obsluga errorow walidacji
 @app.exception_handler(RequestValidationError)
@@ -139,4 +144,55 @@ def logowanie(dane: Logowanie):
         "access_token": token,
         "token_type": "bearer"
     }
-    
+
+#sprawdzenie zalogowanego uzytkownika
+def aktualny_uzytkownik(
+        credentials: HTTPAuthorizationCredentials = Depends(bearer)
+):
+    try:
+        return sprawdz_token(credentials.credentials)
+
+    except (jwt.InvalidTokenError, ValueError, TypeError):
+        raise HTTPException(
+            status_code=401,
+            detail="Niepoprawny lub wygasly token",
+            headers={"WWW-Authenticate": "Bearer"}
+        )
+
+
+#profil uzytkownika
+@app.get("/api/profile")
+def profil(id_uzytkownika: int = Depends(aktualny_uzytkownik)):
+    try:
+        with polaczenie() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """
+                    SELECT id, login, email, rola, data_rejestracji
+                    FROM uzytkownicy
+                    WHERE id = %s
+                    """,
+                    (id_uzytkownika,)
+                )
+                wynik = cur.fetchone()
+
+    except psycopg.OperationalError:
+        raise HTTPException(
+            status_code=503,
+            detail="Baza danych niedostepna"
+        )
+
+    if wynik is None:
+        raise HTTPException(
+            status_Code=401,
+            detail="Uzytkownik nie istnieje",
+            headers={"WWW-Authenticate": "Bearer"}
+        )
+
+    return {
+        "id": wynik[0],
+        "login": wynik[1],
+        "email": wynik[2],
+        "rola": wynik[3],
+        "data_rejestracji": wynik[4]
+    }

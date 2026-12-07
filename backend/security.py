@@ -40,3 +40,16 @@ def generuj_token(id_uzytkownika: int):
         JWT_SECRET_KEY,
         algorithm=JWT_ALGORITHM
     )
+
+
+#weryfikacja jwt
+
+def sprawdz_token(token: str):
+    dane = jwt.decode(
+        token,
+        JWT_SECRET_KEY,
+        algorithms=[JWT_ALGORITHM],
+        options={"require": ["sub", "iat", "exp"]}
+    )
+
+    return int(dane["sub"])
