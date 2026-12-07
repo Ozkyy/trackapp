@@ -39,7 +39,9 @@ Zatrzymanie kontenerów: docker compose down
 - GET /api/db - polaczenie z baza
 - POST /api/register - rejestracja uzytkownika
 - POST /api/login - logowanie uzytkownika i generowanie tokenu JWT
-- GWT /api/profile - profil zalogowanego uzytkownika
+- GET /api/profile - profil zalogowanego uzytkownika
+- GET /api/admin - panel admina
+- GET /api/admin/users - lista uzytkownikow
 
 ## Dokumentacja
 - https://docs.docker.com/compose/
@@ -65,3 +67,5 @@ Zatrzymanie kontenerów: docker compose down
 
 - https://pyjwt.readthedocs.io/en/latest/api.html
 - https://fastapi.tiangolo.com/reference/security
+
+- https://fastapi.tiangolo.com/tutorial/dependencies/sub-dependencies/

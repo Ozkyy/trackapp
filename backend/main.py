@@ -196,3 +196,89 @@ def profil(id_uzytkownika: int = Depends(aktualny_uzytkownik)):
         "rola": wynik[3],
         "data_rejestracji": wynik[4]
     }
+
+
+
+#sprawdzenie uprawnien admina
+def sprawdz_admina(
+        id_uzytkownika: int = Depends(aktualny_uzytkownik)
+):
+    try:
+        with polaczenie() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """
+                    SELECT rola FROM uzytkownicy
+                    WHERE id = %s
+                    """,
+                    (id_uzytkownika,)
+                )
+
+                wynik = cur.fetchone()
+
+    except psycopg.OperationalError:
+        raise HTTPException(
+            status_code=503,
+            detail="Baza danych niedostepna"
+        )
+    if wynik is None:
+        raise HTTPException(
+            status_code=401,
+            detail="Uzytkownik nie istnieje",
+            headers={"WWW-Authenticate": "Bearer"}
+        )
+
+    if wynik[0] != "admin":
+        raise HTTPException(
+            status_code=403,
+            detail="Brak uprawnien administratora"
+        )
+
+    return id_uzytkownika
+
+
+
+#panel admina
+@app.get("/api/admin")
+def admin(id_uzytkownika: int = Depends(sprawdz_admina)):
+    return {
+        "id": id_uzytkownika,
+        "message": "Panel administratora"
+    }
+
+#lista uzytkownikow
+@app.get("/api/admin/users")
+def lista_uzytkonikow(
+    id_uzytkownika: int = Depends(sprawdz_admina)
+):
+    try:
+        with polaczenie() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """
+                    SELECT id, login, email, rola, data_rejestracji
+                    FROM uzytkownicy
+                    ORDER BY id
+                    """
+                )
+
+                wyniki = cur.fetchall()
+
+    except psycopg.OperationalError:
+        raise HTTPException(
+            status_code=503,
+            detail="Baza danych jest niedostepna"
+        )
+
+    uzytkownicy = []
+
+    for wynik in wyniki:
+        uzytkownicy.append({
+            "id": wynik[0],
+            "login": wynik[1],
+            "email": wynik[2],
+            "rola": wynik[3],
+            "data_rejestracji": wynik[4]
+        })
+
+    return uzytkownicy
