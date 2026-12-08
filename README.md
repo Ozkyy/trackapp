@@ -34,6 +34,13 @@ Aktualizacja strkuktury bazy: docker compose exec db psql -U trackapp -d trackap
 - Email-Validator 2.4.0
 - Pydantic 2.14.4
 - PyJWT 2.15.1
+- Angular 22.3.2
+- Angular CLI 22.3.0
+- Node.js 24.23.0
+- npm 11.21.3
+- TypeScript 6.0.3
+- RxJS 7.8.2
+- Vitest 5.1.2
 
 ## Endpoint API
 - GET / - home page
@@ -74,3 +81,7 @@ Aktualizacja strkuktury bazy: docker compose exec db psql -U trackapp -d trackap
 - https://fastapi.tiangolo.com/tutorial/dependencies/sub-dependencies/
 
 - https://pyjwt.readthedocs.io/en/latest/usage.html
+
+- https://docs.npmjs.com/cli/v12/commands/npm-install
+
+- https://angular.dev/installation
