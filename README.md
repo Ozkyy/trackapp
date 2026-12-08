@@ -5,13 +5,19 @@ Aplikacja do analizy ruchu sieciowego.
 - Docker Desktop
 
 ## Uruchomienie
-Należy utworzyć .env z hasłem do bazy danych.
+Należy utworzyć .env i uzupelnic zmienne:
+- POSTGRES_PASSWORD - hasło do bazy danych
+- JWT_SECRET_KEY - klucz do podpisywania tokenów JWT
+
+Generowanie klucza JWT: docker run --rm python:3.13-slim python -c "import secrets; print(secrets.token_hex(32))"
 
 Uruchomienie kontenerow: docker compose up -d --build
 
 Stan kontenerów: docker compose ps
 
 Zatrzymanie kontenerów: docker compose down
+
+Aktualizacja strkuktury bazy: docker compose exec db psql -U trackapp -d trackapp -v ON_ERROR_STOP=1 -f /docker-entrypoint-initdb.d/init.sql
 
 ## Dostęp do aplikacji
 - http://localhost:8000
@@ -27,13 +33,18 @@ Zatrzymanie kontenerów: docker compose down
 - Pwdlib(argon2) 0.4.2
 - Email-Validator 2.4.0
 - Pydantic 2.14.4
+- PyJWT 2.15.1
 
 ## Endpoint API
 - GET / - home page
 - GET /api/status - stan api
 - GET /api/db - polaczenie z baza
 - POST /api/register - rejestracja uzytkownika
-- POST /api/login - logowanie uzytkownika
+- POST /api/login - logowanie uzytkownika i generowanie tokenu JWT
+- GET /api/profile - profil zalogowanego uzytkownika
+- GET /api/admin - panel admina
+- GET /api/admin/users - lista uzytkownikow
+- POST /api/logout - wylogowanie uzytkownika i koniec sesji
 
 ## Dokumentacja
 - https://docs.docker.com/compose/
@@ -54,3 +65,12 @@ Zatrzymanie kontenerów: docker compose down
 - https://www.psycopg.org/psycopg3/docs/basic/params.html
 
 - https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/
+
+- https://pyjwt.readthedocs.io/en/stable/
+
+- https://pyjwt.readthedocs.io/en/latest/api.html
+- https://fastapi.tiangolo.com/reference/security
+
+- https://fastapi.tiangolo.com/tutorial/dependencies/sub-dependencies/
+
+- https://pyjwt.readthedocs.io/en/latest/usage.html
