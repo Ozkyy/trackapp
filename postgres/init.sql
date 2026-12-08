@@ -6,3 +6,12 @@ CREATE TABLE IF NOT EXISTS uzytkownicy(
     rola VARCHAR(50) NOT NULL DEFAULT 'uzytkownik',
     data_rejestracji TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE TABLE IF NOT EXISTS sesje (
+    id UUID PRIMARY KEY,uzytkownik_id INTEGER NOT NULL REFERENCES uzytkownicy(id) ON DELETE CASCADE,
+    utworzono TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    wygasa TIMESTAMPTZ NOT NULL,
+    zakonczono TIMESTAMPTZ
+);
+
+CREATE INDEX IF NOT EXISTS sesje_uzytkownik_id_idx ON sesje(uzytkownik_id); 

@@ -17,6 +17,8 @@ Stan kontenerów: docker compose ps
 
 Zatrzymanie kontenerów: docker compose down
 
+Aktualizacja strkuktury bazy: docker compose exec db psql -U trackapp -d trackapp -v ON_ERROR_STOP=1 -f /docker-entrypoint-initdb.d/init.sql
+
 ## Dostęp do aplikacji
 - http://localhost:8000
 - http://localhost:8000/docs
@@ -42,6 +44,7 @@ Zatrzymanie kontenerów: docker compose down
 - GET /api/profile - profil zalogowanego uzytkownika
 - GET /api/admin - panel admina
 - GET /api/admin/users - lista uzytkownikow
+- POST /api/logout - wylogowanie uzytkownika i koniec sesji
 
 ## Dokumentacja
 - https://docs.docker.com/compose/
@@ -69,3 +72,5 @@ Zatrzymanie kontenerów: docker compose down
 - https://fastapi.tiangolo.com/reference/security
 
 - https://fastapi.tiangolo.com/tutorial/dependencies/sub-dependencies/
+
+- https://pyjwt.readthedocs.io/en/latest/usage.html

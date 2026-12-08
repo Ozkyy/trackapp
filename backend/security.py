@@ -4,6 +4,9 @@ import os
 import jwt
 from datetime import datetime, timedelta, timezone
 
+
+from uuid import UUID
+
 #conf trybu hash
 
 password_hash = PasswordHash.recommended()
@@ -27,12 +30,12 @@ JWT_ALGORITHM = os.environ["JWT_ALGORITHM"]
 JWT_EXPIRATION_MINUTES = int(os.environ["JWT_EXPIRATION_MINUTES"])
 
 #generowanie tokenu
-def generuj_token(id_uzytkownika: int):
-    teraz = datetime.now(timezone.utc)
+def generuj_token(id_uzytkownika: int, id_sesji: UUID, teraz: datetime, wygasa: datetime):
     dane = {
         "sub": str(id_uzytkownika),
+        "sid": str(id_sesji),
         "iat": teraz,
-        "exp": teraz + timedelta(minutes=JWT_EXPIRATION_MINUTES)
+        "exp": wygasa
     }
 
     return jwt.encode(
@@ -49,7 +52,7 @@ def sprawdz_token(token: str):
         token,
         JWT_SECRET_KEY,
         algorithms=[JWT_ALGORITHM],
-        options={"require": ["sub", "iat", "exp"]}
+        options={"require": ["sub", "sid", "iat", "exp"]}
     )
 
-    return int(dane["sub"])
+    return int(dane["sub"]), UUID(str(dane["sid"]))

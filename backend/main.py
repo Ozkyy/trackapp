@@ -16,12 +16,16 @@ import jwt
 from models import Rejestracja, Logowanie
 
 #funkcje zabezpieczen
-from security import haszuj_haslo, sprawdz_haslo, dummy_hash, generuj_token, sprawdz_token
+from security import haszuj_haslo, sprawdz_haslo, dummy_hash, generuj_token, sprawdz_token, JWT_EXPIRATION_MINUTES
+from uuid import uuid4
+from datetime import datetime, timedelta, timezone
 
 app = FastAPI()
 
 #konfiguracja bearer
 bearer = HTTPBearer()
+
+
 
 #obsluga errorow walidacji
 @app.exception_handler(RequestValidationError)
@@ -133,32 +137,106 @@ def logowanie(dane: Logowanie):
             status_code=401,
             detail="Niepoprawny login lub haslo"
         )
+    
+    # #tworzenie tokenu po log
+    # token = generuj_token(wynik[0])
+    # return {
+    #     #"id": wynik[0],
+    #     #"login": wynik[1],
+    #     #"rola": wynik[3],
+    #     #"message": "Zalogowano pomyslnie!"
+    #     "access_token": token,
+    #     "token_type": "bearer"
+    # }
 
-    #tworzenie tokenu po log
-    token = generuj_token(wynik[0])
-    return {
-        #"id": wynik[0],
-        #"login": wynik[1],
-        #"rola": wynik[3],
-        #"message": "Zalogowano pomyslnie!"
+    #utworzenie sesji
+    id_sesji = uuid4()
+    teraz = datetime.now(timezone.utc).replace(microsecond=0)
+    wygasa = teraz + timedelta(minutes=JWT_EXPIRATION_MINUTES)
+
+    token = generuj_token(wynik[0], id_sesji, teraz, wygasa)
+
+    #zapis
+    try:
+        with polaczenie() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """
+                    INSERT INTO sesje (id, uzytkownik_id, utworzono, wygasa) VALUES (%s, %s, %s, %s)
+                    """,
+                    (id_sesji, wynik[0], teraz, wygasa)
+                )
+    except psycopg.OperationalError:
+        raise HTTPException(
+            status_code=503,
+            detail="Baza danych niedostepna"
+        )
+
+    return{
         "access_token": token,
         "token_type": "bearer"
     }
 
-#sprawdzenie zalogowanego uzytkownika
-def aktualny_uzytkownik(
+# #sprawdzenie zalogowanego uzytkownika
+# def aktualny_uzytkownik(
+#         credentials: HTTPAuthorizationCredentials = Depends(bearer)
+# ):
+#     try:
+#         return sprawdz_token(credentials.credentials)
+
+#     except (jwt.InvalidTokenError, ValueError, TypeError):
+#         raise HTTPException(
+#             status_code=401,
+#             detail="Niepoprawny lub wygasly token",
+#             headers={"WWW-Authenticate": "Bearer"}
+#         )
+
+#sprawdzenie aktywnej sesji 
+def aktualna_sesja(
         credentials: HTTPAuthorizationCredentials = Depends(bearer)
 ):
     try:
-        return sprawdz_token(credentials.credentials)
-
+        id_uzytkownika, id_sesji = sprawdz_token(
+            credentials.credentials
+        )
     except (jwt.InvalidTokenError, ValueError, TypeError):
         raise HTTPException(
             status_code=401,
             detail="Niepoprawny lub wygasly token",
             headers={"WWW-Authenticate": "Bearer"}
         )
+    try:
+        with polaczenie() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """
+                    SELECT id FROM sesje 
+                    WHERE id = %s
+                    AND uzytkownik_id = %s
+                    AND zakonczono IS NULL
+                    AND wygasa > CURRENT_TIMESTAMP
+                    """,
+                    (id_sesji,id_uzytkownika)
+                )
+                wynik = cur.fetchone()
 
+    except psycopg.OperationalError:
+        raise HTTPException(
+            status_code=503,
+            detail="Baza danych niedostepna."
+        )
+
+    if wynik is None:
+        raise HTTPException(
+            status_code=401,
+            detail="Sesja nieaktywna",
+            headers={"WWW-Authenticate": "Bearer"}
+        )
+    return id_uzytkownika, id_sesji
+
+#sprawdzenie zalogowanego uzytkownika
+def aktualny_uzytkownik(sesja = Depends(aktualna_sesja)):
+    return sesja[0]
 
 #profil uzytkownika
 @app.get("/api/profile")
@@ -282,3 +360,31 @@ def lista_uzytkonikow(
         })
 
     return uzytkownicy
+
+
+#wylogowywanie uzytkownika
+@app.post("/api/logout")
+def wylogowanie(sesja = Depends(aktualna_sesja)):
+    id_uzytkownika, id_sesji = sesja
+
+    try:
+        with polaczenie() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """
+                    UPDATE sesje
+                    SET zakonczono = CURRENT_TIMESTAMP
+                    WHERE id = %s
+                    AND uzytkownik_id = %s
+                    AND zakonczono IS NULL
+                    """,
+                    (id_sesji, id_uzytkownika)
+                )
+
+    except psycopg.OperationalError:
+        raise HTTPException(
+            status_code=503,
+            detail="Baza danych niedostepna"
+        )
+
+    return {"message": "Wylogowano pomyslnie"}
