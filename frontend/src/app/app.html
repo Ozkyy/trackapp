@@ -1,21 +1,26 @@
 <h1>trackapp</h1>
 
-<p>Aplikacja do analizy ruchu sieciowego</p>
+<nav>
+    <a routerLink="/" routerLinkActive="aktywny"
+        [routerLinkActiveOptions]="{ exact: true }">
+        Strona glowna
+    </a>
+   
+    <a routerLink="/login" routerLinkActive="aktywny">
+        Logowanie
+    </a>
 
-<h2>Status backendu</h2>
+    <a routerLink="/register" routerLinkActive="aktywny">
+        Rejestracja
+    </a>
 
-<p>Status: {{ status() }}</p>
+    <a routerLink="/profile" routerLinkActive="aktywny">
+        Profil
+    </a>
 
-<button (click)="sprawdzStatus()">
-    Sprawdz status
-</button>
-
-<h2>Baza danych</h2>
-
-<p>Baza: {{ baza() }}</p>
-
-<button (click)="sprawdzBaze()">
-    Sprawdz baze
-</button>
+    <a routerLink="/admin" routerLinkActive="aktywny">
+        Panel Administratora
+    </a>
+</nav>
 
 <router-outlet></router-outlet>

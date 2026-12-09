@@ -11,7 +11,11 @@ Należy utworzyć .env i uzupelnic zmienne:
 
 Generowanie klucza JWT: docker run --rm python:3.13-slim python -c "import secrets; print(secrets.token_hex(32))"
 
+Instalacja wymagan frontendu: docker compose run --rm frontend npm ci
+
 Uruchomienie kontenerow: docker compose up -d --build
+
+Kompilacja frontendu: docker compose exec frontend npm run build
 
 Stan kontenerów: docker compose ps
 
@@ -22,6 +26,14 @@ Aktualizacja strkuktury bazy: docker compose exec db psql -U trackapp -d trackap
 ## Dostęp do aplikacji
 - http://localhost:8000
 - http://localhost:8000/docs
+
+## Routing
+- / - strona główna
+- /login - logowanie
+- /register - rejestracja
+- /profile - profil użytkownika
+- /admin - panel administratora
+- ** - przekierowanie na stronę główną
 
 ## Wykorzystane technologie
 - Python 3.13
@@ -85,3 +97,8 @@ Aktualizacja strkuktury bazy: docker compose exec db psql -U trackapp -d trackap
 - https://docs.npmjs.com/cli/v12/commands/npm-install
 
 - https://angular.dev/installation
+
+
+- https://angular.dev/guide/routing/define-routes
+- https://angular.dev/guide/routing/navigate-to-routes
+- https://angular.dev/api/router

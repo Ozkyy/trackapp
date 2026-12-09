@@ -1,0 +1,8 @@
+nav a {
+    margin-right: 20px;
+}
+
+.aktywny{
+    font-weight: bold;
+    color: green;
+}
