@@ -102,3 +102,8 @@ Aktualizacja strkuktury bazy: docker compose exec db psql -U trackapp -d trackap
 - https://angular.dev/guide/routing/define-routes
 - https://angular.dev/guide/routing/navigate-to-routes
 - https://angular.dev/api/router
+
+
+
+- https://angular.dev/guide/forms/reactive-forms
+- https://angular.dev/guide/forms/form-validation

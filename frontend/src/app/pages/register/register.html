@@ -1,3 +1,90 @@
 <h2>Rejestracja</h2>
 
 <p>Zarejestruj sie do aplikacji trackapp</p>
+
+<form [formGroup]="formularz" (ngSubmit)="rejestracja()">
+    <label for="login">Login</label>
+    <input id="login" type="text" formControlName="login">
+
+    @if (formularz.controls.login.touched) {
+
+        @if (formularz.controls.login.hasError('required')) {
+            <p class="blad">Login jest wymagany</p>
+        }
+
+        @if (formularz.controls.login.hasError('minlength')) {
+           <p class="blad">Login musi miec minimum 3 znaki</p>
+        }
+
+        @if (formularz.controls.login.hasError('maxlength')) {
+           <p class="blad">Login moze miec maksymalnie 50 znakow</p>
+        }
+
+    }
+
+    <br>
+    <label for="email">Email</label>
+    <input id="email" type="email" formControlName="email">
+
+    @if (formularz.controls.email.touched) {
+
+        @if (formularz.controls.email.hasError('required')) {
+            <p class="blad">Adres email jest wymagany</p>
+        }
+
+        @if (formularz.controls.email.hasError('maxlength')) {
+           <p class="blad">Adres email moze miec maksymalnie 255 znakow</p>
+        }
+
+    }
+
+    <br>
+    <label for="haslo">Haslo</label>
+    <input id="haslo" type="password" formControlName="haslo">
+
+    @if (formularz.controls.haslo.touched) {
+
+        @if (formularz.controls.haslo.hasError('required')) {
+            <p class="blad">Haslo jest wymagane</p>
+        }
+
+        @if (formularz.controls.haslo.hasError('minlength')) {
+           <p class="blad">Haslo musi miec minimum 8 znakow</p>
+        }
+
+        @if (formularz.controls.haslo.hasError('maxlength')) {
+           <p class="blad">Haslo moze miec maksymalnie 128 znakow</p>
+        }
+
+    }
+
+    <br>
+
+    <label for="powtorzhaslo">Powtorz haslo</label>
+    <input id="powtorzhaslo" type="password" formControlName="powtorzhaslo">
+    @if (formularz.controls.powtorzhaslo.touched) {
+
+        @if (formularz.controls.powtorzhaslo.hasError('required')) {
+            <p class="blad">Powtorzenie hasla jest wymagane</p>
+        } @else if (formularz.hasError('niezgodneHasla')) {
+            <p class="blad">Hasla nie sa identyczne</p>
+        }
+
+    }
+    
+    <br>
+
+    <button type="submit" [disabled]="formularz.invalid || wysylanie()">
+        @if (wysylanie()) {
+            Rejestrowanie...
+        } @else {
+            Zarejestruj
+        }
+    </button>
+
+
+</form>
+
+@if (komunikat()) {
+    <p>{{ komunikat() }}</p>
+}
