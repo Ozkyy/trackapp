@@ -2,6 +2,8 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { DaneRejestracji, OdpowiedzRejestracji } from '../models/rejestracja';
 
+import { DaneLogowania, OdpowiedzLogowania } from '../models/logowanie';
+
 @Injectable({
     providedIn: 'root'
 })
@@ -34,5 +36,9 @@ export class Api {
             `${this.url}/register`,
             dane
         );
+    }
+    //logowanie
+    zaloguj(dane: DaneLogowania) {
+        return this.http.post<OdpowiedzLogowania>(`${this.url}/login`, dane);
     }
 }

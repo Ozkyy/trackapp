@@ -107,3 +107,6 @@ Aktualizacja strkuktury bazy: docker compose exec db psql -U trackapp -d trackap
 
 - https://angular.dev/guide/forms/reactive-forms
 - https://angular.dev/guide/forms/form-validation
+
+- https://angular.dev/guide/signals
+- https://angular.dev/api/core/computed
