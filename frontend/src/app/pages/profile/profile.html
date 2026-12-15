@@ -1,3 +1,13 @@
 <h2>Profil uzytkownika</h2>
 
 <p>Profil uzytkownika aplikacji trackapp</p>
+
+<button (click)="pobierzProfil()">Pobierz profil</button>
+
+@if (profil(); as dane) {
+    <p>ID: {{ dane.id }}</p>
+    <p>Login: {{ dane.login }}</p>
+    <p>Email: {{ dane.email }}</p>
+    <p>Rola: {{ dane.rola }}</p>
+    <p>Data rejestracji: {{ dane.data_rejestracji }}</p>
+}

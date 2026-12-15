@@ -4,6 +4,8 @@ import { DaneRejestracji, OdpowiedzRejestracji } from '../models/rejestracja';
 
 import { DaneLogowania, OdpowiedzLogowania } from '../models/logowanie';
 
+import { DaneProfilu } from '../models/profil';
+
 @Injectable({
     providedIn: 'root'
 })
@@ -40,5 +42,10 @@ export class Api {
     //logowanie
     zaloguj(dane: DaneLogowania) {
         return this.http.post<OdpowiedzLogowania>(`${this.url}/login`, dane);
+    }
+
+    //pobranie prof
+    pobierzProfil() {
+        return this.http.get<DaneProfilu>(`${this.url}/profile`);
     }
 }
