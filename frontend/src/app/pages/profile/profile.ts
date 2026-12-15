@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, OnInit } from '@angular/core';
 
 import { Api } from '../../services/api';
 
@@ -6,21 +6,46 @@ import { Auth } from '../../services/auth';
 
 import { DaneProfilu } from '../../models/profil';
 
+import { finalize } from 'rxjs';
+
 @Component({
     selector: 'app-profile',
     templateUrl: './profile.html',
     styleUrl: './profile.css'
 })
 
-export class Profile {
+export class Profile implements OnInit {
     private api = inject(Api);
 
     profil = signal<DaneProfilu | null>(null);
 
+    ladowanie = signal(false);
+
+    blad = signal<string | null>(null);
+
+    ngOnInit(): void {
+        this.pobierzProfil();
+    }
+
+    
+
     pobierzProfil() {
-        this.api.pobierzProfil().subscribe({
+        this.ladowanie.set(true);
+        this.blad.set(null);
+
+        this.api.pobierzProfil().pipe(
+            finalize(() => this.ladowanie.set(false)) ).subscribe({
             next: (odpowiedz) => {
                 this.profil.set(odpowiedz);
+            },
+            error: (blad) => {
+                if (blad.status === 401) {
+                    this.blad.set('Sesja wygasla lub uzytkownik nie jest zalogowany');
+                } else if (blad.status === 0) {
+                    this.blad.set('Brak polaczenia z serwerem');
+                } else {
+                    this.blad.set('Nie udalo sie pobrac danych profilu');
+                }
             }
         });
     }
