@@ -54,5 +54,8 @@ export class Api {
         return this.http.post(`${this.url}/logout`, {});
     }
 
-    
+    //lista uzytkoiwnikow dla admina
+    pobierzUzytkownikow() {
+        return this.http.get<DaneProfilu[]>(`${this.url}/admin/users`);
+    }
 }
