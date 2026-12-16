@@ -36,6 +36,10 @@ export const authInterceptor: HttpInterceptorFn = (zadanie, next) => {
                 auth.usunToken();
                 router.navigate(['/login']);
             }
+            //permission error
+            else if (blad.status === 403) {
+                router.navigate(['/profile']);
+            }
         
             return throwError(() => blad);
         })
