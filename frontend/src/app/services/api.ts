@@ -48,4 +48,9 @@ export class Api {
     pobierzProfil() {
         return this.http.get<DaneProfilu>(`${this.url}/profile`);
     }
+
+    //logout
+    wyloguj() {
+        return this.http.post(`${this.url}/logout`, {});
+    }
 }

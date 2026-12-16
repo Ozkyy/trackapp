@@ -9,7 +9,7 @@
     <p>Login: {{ dane.login }}</p>
     <p>Email: {{ dane.email }}</p>
     <p>Rola: {{ dane.rola }}</p>
-    <p>Data rejestracji: {{ dane.data_rejestracji }}</p>
+    <p>Data rejestracji: {{ dane.data_rejestracji | date:'dd.MM.yyyy HH:mm:ss' }}</p>
 }
 
 @if (ladowanie()) {
@@ -19,3 +19,5 @@
 @if (blad()) {
     <p>{{ blad() }}</p>
 }
+
+<button (click)="wyloguj()">Wyloguj</button>

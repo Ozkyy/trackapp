@@ -8,14 +8,22 @@ import { DaneProfilu } from '../../models/profil';
 
 import { finalize } from 'rxjs';
 
+import { DatePipe } from '@angular/common';
+
+import { Router } from '@angular/router';
+
 @Component({
     selector: 'app-profile',
     templateUrl: './profile.html',
-    styleUrl: './profile.css'
+    styleUrl: './profile.css',
+    imports: [DatePipe],
 })
 
 export class Profile implements OnInit {
     private api = inject(Api);
+
+    private auth = inject(Auth);
+    private router = inject(Router);
 
     profil = signal<DaneProfilu | null>(null);
 
@@ -46,6 +54,18 @@ export class Profile implements OnInit {
                 } else {
                     this.blad.set('Nie udalo sie pobrac danych profilu');
                 }
+            }
+        });
+    }
+
+    wyloguj() {
+        this.api.wyloguj().subscribe({
+            next: () => {
+                this.auth.usunToken();
+                this,this.router.navigate(['/login']);
+            },
+            error: () => {
+                this.blad.set('Nie udalo sie wylogowac');
             }
         });
     }

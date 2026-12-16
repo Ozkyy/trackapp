@@ -117,3 +117,4 @@ Aktualizacja strkuktury bazy: docker compose exec db psql -U trackapp -d trackap
 - https://angular.dev/guide/components/lifecycle
 - https://rxjs.dev/api/operators/finalize
 - https://angular.dev/guide/http/making-requests#handling-request-failure
+- https://angular.dev/api/common/DatePipe
