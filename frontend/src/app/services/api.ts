@@ -53,4 +53,6 @@ export class Api {
     wyloguj() {
         return this.http.post(`${this.url}/logout`, {});
     }
+
+    
 }

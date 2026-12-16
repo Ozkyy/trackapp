@@ -25,7 +25,7 @@ export class Profile implements OnInit {
     private auth = inject(Auth);
     private router = inject(Router);
 
-    profil = signal<DaneProfilu | null>(null);
+    profil = this.auth.profil;
 
     ladowanie = signal(false);
 
@@ -44,7 +44,7 @@ export class Profile implements OnInit {
         this.api.pobierzProfil().pipe(
             finalize(() => this.ladowanie.set(false)) ).subscribe({
             next: (odpowiedz) => {
-                this.profil.set(odpowiedz);
+                this.auth.zapiszProfil(odpowiedz);
             },
             error: (blad) => {
                 if (blad.status === 401) {
@@ -58,16 +58,4 @@ export class Profile implements OnInit {
         });
     }
 
-    wyloguj() {
-        this.api.wyloguj().subscribe({
-            next: () => {
-                this.auth.usunToken();
-                this,this.router.navigate(['/login']);
-            },
-            error: () => {
-                this.blad.set('Nie udalo sie wylogowac');
-            }
-        });
-    }
-    
 }

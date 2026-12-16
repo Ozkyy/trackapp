@@ -2,9 +2,13 @@ import { HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { Auth } from '../services/auth';
 
+import { Router } from '@angular/router';
+import { catchError, throwError } from 'rxjs';
+
 //interceptor auth
 export const authInterceptor: HttpInterceptorFn = (zadanie, next) => {
     const auth = inject(Auth);
+    const router = inject(Router);
     const token = auth.pobierzToken();
 
     const chronione = [
@@ -14,15 +18,26 @@ export const authInterceptor: HttpInterceptorFn = (zadanie, next) => {
         '/api/logout',
     ];
 
-    if (!token || !chronione.includes(zadanie.url)){
+    if (!chronione.includes(zadanie.url)){
         return next(zadanie);
     }
 
-    const noweZadanie = zadanie.clone({
+    const noweZadanie = token ? zadanie.clone({
         setHeaders: {
             Authorization: `Bearer ${token}`
         }
-    });
+    }) : zadanie;
 
-    return next(noweZadanie);
-}
+    //odpowiedzi serwera
+    return next(noweZadanie).pipe(
+        catchError((blad) => {
+            //auth error
+            if (blad.status === 401) {
+                auth.usunToken();
+                router.navigate(['/login']);
+            }
+        
+            return throwError(() => blad);
+        })
+    );
+};

@@ -6,6 +6,9 @@ import { Register } from './pages/register/register';
 import { Profile } from './pages/profile/profile';
 import { Admin } from './pages/admin/admin';
 
+import { authGuard } from './guard/auth';
+import { adminGuard } from './guard/admin';
+
 export const routes: Routes = [
     {
         path: '',
@@ -24,12 +27,14 @@ export const routes: Routes = [
 
     {
         path: 'profile',
-        component: Profile
+        component: Profile,
+        canActivate: [authGuard]
     },
 
     {
         path: 'admin',
-        component: Admin
+        component: Admin,
+        canActivate: [authGuard, adminGuard]
     },
 
     //obsluga nieistniejacej trasy
