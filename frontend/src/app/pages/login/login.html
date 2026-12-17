@@ -1,0 +1,63 @@
+<section class="panel-form">
+<h2>Logowanie</h2>
+
+<p>Zaloguj się do aplikacji trackapp</p>
+
+<form [formGroup]="formularz" (ngSubmit)="logowanie()" class="formularz">
+    <label for="login">Login</label>
+    <input id="login" type="text" formControlName="login">
+
+    
+    @if (formularz.controls.login.touched) {
+
+        @if (formularz.controls.login.hasError('required')) {
+            <p class="blad">Login jest wymagany</p>
+        }
+
+        @if (formularz.controls.login.hasError('minlength')) {
+           <p class="blad">Login musi mieć minimum 3 znaki</p>
+        }
+
+        @if (formularz.controls.login.hasError('maxlength')) {
+           <p class="blad">Login może mieć maksymalnie 50 znaków</p>
+        }
+
+    }
+
+    <br>
+
+    <label for="haslo">Haslo</label>
+    <input id="haslo" type="password" formControlName="haslo">
+
+    @if (formularz.controls.haslo.touched) {
+
+        @if (formularz.controls.haslo.hasError('required')) {
+            <p class="blad">Hasło jest wymagane</p>
+        }
+
+        @if (formularz.controls.haslo.hasError('minlength')) {
+           <p class="blad">Hasło musi mieć minimum 8 znaków</p>
+        }
+
+        @if (formularz.controls.haslo.hasError('maxlength')) {
+           <p class="blad">Hasło może mieć maksymalnie 128 znaków</p>
+        }
+
+    }
+
+    <br>
+
+    <button type="submit" [disabled]="formularz.invalid || wysylanie()">
+        @if (wysylanie()) {
+            Logowanie...
+        } @else {
+            Zaloguj
+        }
+    </button>
+</form>
+
+@if (komunikat()) {
+    <p class="blad">{{ komunikat() }}</p>
+}
+
+</section>

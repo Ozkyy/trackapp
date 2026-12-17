@@ -1,0 +1,30 @@
+<nav>
+    <span class="logo">Trackapp</span>
+
+    <a routerLink="/" routerLinkActive="aktywny"
+        [routerLinkActiveOptions]="{ exact: true }">Strona główna</a>
+
+    @if (auth.zalogowany()) {
+        <a routerLink="/profile" routerLinkActive="aktywny">Profil</a>
+
+        @if (auth.rola() === 'admin') {
+            <a routerLink="/admin" routerLinkActive="aktywny">Panel administratora</a>
+        }
+
+        @if (auth.profil(); as dane) {
+            <span>Zalogowano jako: {{ dane.login }}</span>
+        }
+        <button class="wyloguj" (click)="wyloguj()">Wyloguj</button>
+
+        @if (bladWylogowania()) {
+            <p>{{ bladWylogowania() }}</p>
+        }
+    } @else {
+        <a routerLink="/login" routerLinkActive="aktywny">Logowanie</a>
+        <a routerLink="/register" routerLinkActive="aktywny">Rejestracja</a>
+    }
+</nav>
+
+<main>
+    <router-outlet></router-outlet>
+</main>

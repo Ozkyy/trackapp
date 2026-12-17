@@ -1,0 +1,15 @@
+.panel-glowny {
+    background-color: var(--panel);
+    border: 1px solid var(--ramka);
+    border-radius: 12px;
+    padding: 30px;
+}
+
+.panel-glowny h1 {
+    margin-top: 0;
+    font-size: 32px;
+}
+
+.panel-glowny p {
+    line-height: 1.6;
+}

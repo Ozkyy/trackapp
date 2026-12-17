@@ -1,0 +1,25 @@
+<h2>Profil użytkownika</h2>
+
+<p>Profil użytkownika aplikacji trackapp</p>
+
+<!-- <button (click)="pobierzProfil()">Pobierz profil</button> -->
+
+@if (profil(); as dane) {
+    <section class="karta-profilu">
+        <p><strong>ID:</strong> {{ dane.id }}</p>
+        <p><strong>Login:</strong> {{ dane.login }}</p>
+        <p><strong>Email:</strong> {{ dane.email }}</p>
+        <p><strong>Rola:</strong> {{ dane.rola }}</p>
+        <p><strong>Data rejestracji:</strong>
+            {{ dane.data_rejestracji | date:'dd.MM.yyyy HH:mm:ss' }}
+        </p>
+    </section>
+}
+@if (ladowanie()) {
+    <p>Ładowanie danych...</p>
+}
+
+@if (blad()) {
+    <p>{{ blad() }}</p>
+}
+

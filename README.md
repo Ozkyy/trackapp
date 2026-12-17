@@ -11,7 +11,11 @@ Należy utworzyć .env i uzupelnic zmienne:
 
 Generowanie klucza JWT: docker run --rm python:3.13-slim python -c "import secrets; print(secrets.token_hex(32))"
 
+Instalacja wymagan frontendu: docker compose run --rm frontend npm ci
+
 Uruchomienie kontenerow: docker compose up -d --build
+
+Kompilacja frontendu: docker compose exec frontend npm run build
 
 Stan kontenerów: docker compose ps
 
@@ -22,6 +26,16 @@ Aktualizacja strkuktury bazy: docker compose exec db psql -U trackapp -d trackap
 ## Dostęp do aplikacji
 - http://localhost:8000
 - http://localhost:8000/docs
+- http://localhost:8000 - backend FastAPI
+- http://localhost:4200 - frontend Angular
+
+## Routing
+- / - strona główna
+- /login - logowanie
+- /register - rejestracja
+- /profile - profil użytkownika
+- /admin - panel administratora
+- ** - przekierowanie na stronę główną
 
 ## Wykorzystane technologie
 - Python 3.13
@@ -34,6 +48,13 @@ Aktualizacja strkuktury bazy: docker compose exec db psql -U trackapp -d trackap
 - Email-Validator 2.4.0
 - Pydantic 2.14.4
 - PyJWT 2.15.1
+- Angular 22.3.2
+- Angular CLI 22.3.0
+- Node.js 24.23.0
+- npm 11.21.3
+- TypeScript 6.0.3
+- RxJS 7.8.2
+- Vitest 5.1.2
 
 ## Endpoint API
 - GET / - home page
@@ -74,3 +95,34 @@ Aktualizacja strkuktury bazy: docker compose exec db psql -U trackapp -d trackap
 - https://fastapi.tiangolo.com/tutorial/dependencies/sub-dependencies/
 
 - https://pyjwt.readthedocs.io/en/latest/usage.html
+
+- https://docs.npmjs.com/cli/v12/commands/npm-install
+
+- https://angular.dev/installation
+
+
+- https://angular.dev/guide/routing/define-routes
+- https://angular.dev/guide/routing/navigate-to-routes
+- https://angular.dev/api/router
+
+
+
+- https://angular.dev/guide/forms/reactive-forms
+- https://angular.dev/guide/forms/form-validation
+
+- https://angular.dev/guide/signals
+- https://angular.dev/api/core/computed
+
+- https://angular.dev/guide/templates/control-flow
+- https://angular.dev/guide/http/making-requests
+
+- https://angular.dev/guide/components/lifecycle
+- https://rxjs.dev/api/operators/finalize
+- https://angular.dev/guide/http/making-requests#handling-request-failure
+- https://angular.dev/api/common/DatePipe
+
+- https://angular.dev/api/router/CanActivateFn
+
+- https://rxjs.dev/api/operators/catchError
+
+- https://developer.mozilla.org/en-US/docs/Web/CSS

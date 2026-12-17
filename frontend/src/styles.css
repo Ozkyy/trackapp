@@ -1,0 +1,50 @@
+/* You can add global styles to this file, and also import other style files */
+
+:root {
+    --tlo: #f4f6f9;
+    --panel: #ffffff;
+    --tekst: #1e293b;
+    --akcent: #2563eb;
+    --ramka: #dce2ea;
+    --blad: #dc2626;
+}
+
+.panel-form {
+    max-width: 400px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: var(--panel);
+    border: 1px solid var(--ramka);
+    border-radius: 12px;
+}
+
+.panel-form h2 {
+    text-align: center;
+    margin-top: 0;
+}
+
+.formularz {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.formularz label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.formularz input {
+    width: 100%;
+    background-color: var(--tlo);
+}
+
+.formularz button {
+    width: 100%;
+    font-weight: bold;
+}
+
+.blad {
+    color: var(--blad);
+    font-size: 14px;
+}
