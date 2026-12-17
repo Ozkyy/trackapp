@@ -1,0 +1,25 @@
+.karta-profilu {
+    max-width: 600px;
+    background-color: var(--panel);
+    border: 1px solid var(--ramka);
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.karta-profilu p {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 0;
+    margin: 0;
+    border-bottom: 1px solid var(--ramka);
+}
+
+.karta-profilu p:last-child {
+    border-bottom: none;
+}
+
+.karta-profilu strong {
+    color: var(--akcent);
+}

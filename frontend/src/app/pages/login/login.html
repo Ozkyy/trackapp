@@ -1,8 +1,9 @@
+<section class="panel-form">
 <h2>Logowanie</h2>
 
-<p>Zaloguj sie do aplikacji trackapp</p>
+<p>Zaloguj się do aplikacji trackapp</p>
 
-<form [formGroup]="formularz" (ngSubmit)="logowanie()">
+<form [formGroup]="formularz" (ngSubmit)="logowanie()" class="formularz">
     <label for="login">Login</label>
     <input id="login" type="text" formControlName="login">
 
@@ -14,11 +15,11 @@
         }
 
         @if (formularz.controls.login.hasError('minlength')) {
-           <p class="blad">Login musi miec minimum 3 znaki</p>
+           <p class="blad">Login musi mieć minimum 3 znaki</p>
         }
 
         @if (formularz.controls.login.hasError('maxlength')) {
-           <p class="blad">Login moze miec maksymalnie 50 znakow</p>
+           <p class="blad">Login może mieć maksymalnie 50 znaków</p>
         }
 
     }
@@ -31,15 +32,15 @@
     @if (formularz.controls.haslo.touched) {
 
         @if (formularz.controls.haslo.hasError('required')) {
-            <p class="blad">Haslo jest wymagane</p>
+            <p class="blad">Hasło jest wymagane</p>
         }
 
         @if (formularz.controls.haslo.hasError('minlength')) {
-           <p class="blad">Haslo musi miec minimum 8 znakow</p>
+           <p class="blad">Hasło musi mieć minimum 8 znaków</p>
         }
 
         @if (formularz.controls.haslo.hasError('maxlength')) {
-           <p class="blad">Haslo moze miec maksymalnie 128 znakow</p>
+           <p class="blad">Hasło może mieć maksymalnie 128 znaków</p>
         }
 
     }
@@ -56,5 +57,7 @@
 </form>
 
 @if (komunikat()) {
-    <p>{{ komunikat() }}</p>
+    <p class="blad">{{ komunikat() }}</p>
 }
+
+</section>

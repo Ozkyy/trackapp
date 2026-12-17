@@ -1,8 +1,51 @@
-nav a {
-    margin-right: 20px;
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 15px 30px;
+    background-color: var(--panel);
+    border-bottom: 1px solid var(--ramka);
 }
 
-.aktywny{
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--akcent);
+}
+
+nav a {
+    color: var(--tekst);
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: var(--akcent);
+    text-decoration: underline;
+}
+
+nav a.aktywny {
     font-weight: bold;
     color: green;
+    text-decoration: underline;
+}
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px;
+}
+
+.wyloguj {
+    background-color: var(--panel);
+    color: var(--blad);
+    border: 1px solid var(--blad);
+    border-radius: 6px;
+    padding: 8px 16px;
+    cursor: pointer;
+}
+
+.wyloguj:hover {
+    background-color: var(--blad);
+    color: white;
 }

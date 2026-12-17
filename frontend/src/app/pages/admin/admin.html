@@ -14,31 +14,37 @@
 @if (!ladowanie() && !blad()) {
     <p>Liczba użytkowników: {{ uzytkownicy().length }}</p>
 
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Login</th>
-                <th>Email</th>
-                <th>Rola</th>
-                <th>Data rejestracji</th>
-            </tr>
-        </thead>
+    <div class="panel-tabeli">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Login</th>
+                    <th>Email</th>
+                    <th>Rola</th>
+                    <th>Data rejestracji</th>
+                </tr>
+            </thead>
 
-        <tbody>
-            @for (uzytkownik of uzytkownicy(); track uzytkownik.id) {
-                <tr>
-                    <td>{{ uzytkownik.id }}</td>
-                    <td>{{ uzytkownik.login }}</td>
-                    <td>{{ uzytkownik.email }}</td>
-                    <td>{{ uzytkownik.rola }}</td>
-                    <td>{{ uzytkownik.data_rejestracji | date:'dd.MM.yyyy HH:mm:ss' }}</td>
-                </tr>
-            } @empty {
-                <tr>
-                    <td colspan="5">Brak użytkowników</td>
-                </tr>
-            }
-        </tbody>
-    </table>
+            <tbody>
+                @for (uzytkownik of uzytkownicy(); track uzytkownik.id) {
+                    <tr>
+                        <td>{{ uzytkownik.id }}</td>
+                        <td>{{ uzytkownik.login }}</td>
+                        <td>{{ uzytkownik.email }}</td>
+                        <td>
+                            <span class="rola" [class.administrator]="uzytkownik.rola === 'admin'">
+                                {{ uzytkownik.rola }}
+                            </span>
+                        </td>
+                        <td>{{ uzytkownik.data_rejestracji | date:'dd.MM.yyyy HH:mm:ss' }}</td>
+                    </tr>
+                } @empty {
+                    <tr>
+                        <td colspan="5">Brak użytkowników</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
 }

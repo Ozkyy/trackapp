@@ -26,6 +26,8 @@ Aktualizacja strkuktury bazy: docker compose exec db psql -U trackapp -d trackap
 ## Dostęp do aplikacji
 - http://localhost:8000
 - http://localhost:8000/docs
+- http://localhost:8000 - backend FastAPI
+- http://localhost:4200 - frontend Angular
 
 ## Routing
 - / - strona główna
@@ -120,3 +122,7 @@ Aktualizacja strkuktury bazy: docker compose exec db psql -U trackapp -d trackap
 - https://angular.dev/api/common/DatePipe
 
 - https://angular.dev/api/router/CanActivateFn
+
+- https://rxjs.dev/api/operators/catchError
+
+- https://developer.mozilla.org/en-US/docs/Web/CSS
